@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Controllers\BaseController;
+use App\Models\Keranjang;
+use App\Models\Barang;
+
+class DaftarMenu extends BaseController
+{
+    protected $modelKeranjang;
+    protected $modelBarang;
+
+    public function __construct()
+    {
+        $this->modelKeranjang = new Keranjang();
+        $this->modelBarang = new Barang();
+    }
+
+    public function index()
+    {
+        $data = [
+            'barang' => $this->modelBarang->paginate(10),
+            'pager' => $this->modelBarang->pager,
+            'kategori' => 'All',
+        ];
+        return view('pelanggan/daftarMenu', $data);
+    }
+
+    public function kategori($kategori)
+    {
+        $data = [
+            'kategori' => $kategori,
+            'barang'   => $this->modelBarang->where('kategori', $kategori)->paginate(10),
+            'pager' => $this->modelBarang->pager,
+        ];
+        return view('pelanggan/daftarMenu', $data);
+    }
+
+    public function keranjang()
+    {
+        $idSession = session()->getId();
+        $keranjang = $this->modelKeranjang->getKeranjang($idSession);
+
+        return view('pelanggan/keranjang', [
+            'keranjang' => $keranjang
+        ]);
+    }
+
+    public function tambahKeranjang()
+    {
+        if ($this->request->getMethod() !== 'post') {
+            return $this->response->setStatusCode(405)
+                ->setJSON(['error' => 'Method tidak diizinkan']);
+        }
+
+        $idBarang  = $this->request->getPost('idBarang');
+        $qty       = (int) $this->request->getPost('qty');
+        $idSession = session()->getId();
+
+        // Validasi input
+        if (!$idBarang || $qty < 1) {
+            return $this->response->setStatusCode(400)
+                ->setJSON(['error' => 'Data tidak valid']);
+        }
+
+        // Pastikan barang ada
+        $barang = $this->modelBarang->find($idBarang);
+        if (!$barang) {
+            return $this->response->setStatusCode(404)
+                ->setJSON(['error' => 'Barang tidak ditemukan']);
+        }
+
+        // Cek apakah barang sudah ada di keranjang
+        $cek = $this->modelKeranjang
+            ->where('idBarang', $idBarang)
+            ->where('idSession', $idSession)
+            ->first();
+
+        if ($cek) {
+            // Update qty
+            $this->modelKeranjang->update($cek['idKeranjang'], [
+                'qty' => $cek['qty'] + $qty
+            ]);
+        } else {
+            // Insert baru
+            $this->modelKeranjang->insert([
+                'idBarang'  => $idBarang,
+                'qty'       => $qty,
+                'idSession' => $idSession
+            ]);
+        }
+
+        return $this->response->setJSON([
+            'success' => true,
+            'message' => 'Barang berhasil ditambahkan ke keranjang'
+        ]);
+    }
+}

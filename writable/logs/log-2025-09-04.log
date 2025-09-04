@@ -1,0 +1,257 @@
+INFO - 2025-09-04 09:15:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:15:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:15:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:15:44 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:18:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:19:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:19:08 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:19:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:19:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:19:33 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:19:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:20:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:21:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:21:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:21:06 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:21:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:21:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:21:19 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:21:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:21:41 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:21:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:21:42 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:21:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:21:42 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:21:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:21:42 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:21:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:22:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:24:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:24:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:24:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:24:45 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:27:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:27:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:27:17 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:27:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:27:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:27:53 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:36:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:36:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:36:57 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 50.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:42:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:42:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:42:54 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 49.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:43:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:43:49 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 49.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:43:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:44:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:48:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:48:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:48:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:48:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:57:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:57:04 --> Invalid file: "daftar_menu/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('daftar_menu/index.php')
+ 2 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('daftar_menu/index', [], true)
+ 3 APPPATH\Controllers\DaftarMenu.php(36): view('daftar_menu/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 5 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:57:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 09:57:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:57:26 --> Invalid file: "daftarmenu/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('daftarmenu/index.php')
+ 2 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('daftarmenu/index', [], true)
+ 3 APPPATH\Controllers\DaftarMenu.php(36): view('daftarmenu/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 5 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:57:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:57:37 --> Invalid file: "daftarMenu/index.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('daftarMenu/index.php')
+ 2 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('daftarMenu/index', [], true)
+ 3 APPPATH\Controllers\DaftarMenu.php(36): view('daftarMenu/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 5 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:57:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:58:01 --> Invalid file: "daftarMenu.php"
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(216): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('daftarMenu.php')
+ 2 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('daftarMenu', [], true)
+ 3 APPPATH\Controllers\DaftarMenu.php(36): view('daftarMenu', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 5 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+CRITICAL - 2025-09-04 09:58:17 --> Undefined variable $pager
+in APPPATH\Views\pelanggan\daftarMenu.php on line 43.
+ 1 APPPATH\Views\pelanggan\daftarMenu.php(43): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'D:\\Udin\\SMP 1\\web\\bersinggah\\app\\Views\\pelanggan\\daftarMenu.php', 43)
+ 2 SYSTEMPATH\View\View.php(228): include('D:\\Udin\\SMP 1\\web\\bersinggah\\app\\Views\\pelanggan\\daftarMenu.php')
+ 3 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('pelanggan/daftarMenu', [], true)
+ 5 APPPATH\Controllers\DaftarMenu.php(36): view('pelanggan/daftarMenu', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 7 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+CRITICAL - 2025-09-04 09:58:52 --> Call to a member function links() on null
+in APPPATH\Views\pelanggan\daftarMenu.php on line 43.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('pelanggan/daftarMenu', [], true)
+ 4 APPPATH\Controllers\DaftarMenu.php(37): view('pelanggan/daftarMenu', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 6 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+CRITICAL - 2025-09-04 09:58:59 --> Call to a member function links() on null
+in APPPATH\Views\pelanggan\daftarMenu.php on line 43.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('pelanggan/daftarMenu', [], true)
+ 4 APPPATH\Controllers\DaftarMenu.php(37): view('pelanggan/daftarMenu', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 6 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 09:59:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 09:59:03 --> Call to a member function links() on null
+in APPPATH\Views\pelanggan\daftarMenu.php on line 43.
+ 1 SYSTEMPATH\View\View.php(228): include()
+ 2 SYSTEMPATH\View\View.php(231): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1190): CodeIgniter\View\View->render('pelanggan/daftarMenu', [], true)
+ 4 APPPATH\Controllers\DaftarMenu.php(37): view('pelanggan/daftarMenu', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->kategori('Makanan')
+ 6 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 10:02:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 10:02:28 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 59.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
+INFO - 2025-09-04 10:02:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-04 10:02:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-04 10:02:37 --> Call to undefined method CodeIgniter\Session\Session::getId()
+in APPPATH\Controllers\DaftarMenu.php on line 59.
+ 1 SYSTEMPATH\CodeIgniter.php(942): App\Controllers\DaftarMenu->tambahKeranjang()
+ 2 SYSTEMPATH\CodeIgniter.php(502): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DaftarMenu))
+ 3 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 FCPATH\index.php(79): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Commands\Server\rewrite.php(47): require_once('D:\\Udin\\SMP 1\\web\\bersinggah\\public\\index.php')
