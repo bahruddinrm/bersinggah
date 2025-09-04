@@ -22,11 +22,14 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
 
     $routes->post('/admin/simpanBarang', 'admin::simpanBarang');
     $routes->post('/admin/updateBarang', 'admin::updateBarang');
+
+    $routes->get('/daftarmenu/keranjang', 'daftarmenu::keranjang');
+    $routes->post('/daftarmenu/tambahKeranjang', 'daftarmenu::tambahKeranjang');
+    
+    $routes->get('/', 'daftarmenu::index');
+    $routes->get('/daftarmenu', 'daftarmenu::index');
+    $routes->get('/daftarmenu/kategori/(:any)', 'daftarmenu::kategori/$1');
 });
 //Pelanggan
-$routes->get('/', 'daftarmenu::index');
-$routes->get('/daftarmenu', 'daftarmenu::index');
-$routes->get('/daftarmenu/kategori/(:any)', 'daftarmenu::kategori/$1');
 
-$routes->get('/daftarmenu/keranjang', 'daftarmenu::keranjang');
-$routes->post('/daftarmenu/tambahKeranjang', 'daftarmenu::tambahKeranjang');
+$routes->get('/login3', 'Auth::login3');

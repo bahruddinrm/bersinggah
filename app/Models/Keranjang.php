@@ -12,7 +12,7 @@ class Keranjang extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['idSession', 'idBarang', 'qty', 'waktuPemesanan', 'waktuUpdate'];
+    protected $allowedFields    = ['idSession', 'idBarang', 'qty'];
 
     public function getKeranjang($idSession)
     {
@@ -23,11 +23,11 @@ class Keranjang extends Model
     }
 
     // Dates
-    protected $useTimestamps = true;
+    protected $useTimestamps = false;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'waktuPemesanan';
     protected $updatedField  = 'waktuUpdate';
-    protected $deletedField  = 'deleted_at';
+    // protected $deletedField  = 'deleted_at';
 
     // Validation
     protected $validationRules      = [];

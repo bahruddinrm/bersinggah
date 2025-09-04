@@ -90,8 +90,8 @@
                     </a>
                 <?php else : ?>
                     <!-- Jika belum login, tampilkan tombol login -->
-                    <a href="/login" class="cart-nav">
-                        <img src="/template/pelanggan/img/core-img/user.png" alt=""> Login
+                    <a href="/logout" class="cart-nav">
+                        <img src="/template/pelanggan/img/core-img/user.png" alt=""> Logout
                     </a>
                 <?php endif; ?>
                 <!-- <a href="cart.html" class="cart-nav"><img src="/template/pelanggan/img/core-img/cart.png" alt=""> Cart <span>(0)</span></a> -->

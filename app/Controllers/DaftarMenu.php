@@ -40,12 +40,43 @@ class DaftarMenu extends BaseController
     public function keranjang()
     {
         $idSession = session()->getId();
+
         $keranjang = $this->modelKeranjang->getKeranjang($idSession);
 
-        return view('pelanggan/keranjang', [
+        $data = [
             'keranjang' => $keranjang
-        ]);
+        ];
+
+        return view('pelanggan/keranjang', $data);
     }
+
+    // public function tambahKeranjang()
+    // {
+    //     try {
+    //         $idBarang  = $this->request->getPost('idBarang');
+    //         $qty       = (int) $this->request->getPost('qty');
+    //         $idSession = session()->getId();
+
+    //         log_message('debug', 'Data masuk: idBarang=' . $idBarang . ', qty=' . $qty . ', idSession=' . $idSession);
+
+    //         if (!$idBarang || $qty < 1) {
+    //             return $this->response->setStatusCode(400)
+    //                 ->setJSON(['error' => 'Data tidak valid']);
+    //         }
+
+    //         $this->modelKeranjang->insert([
+    //             'idSession' => $idSession,
+    //             'idBarang'  => $idBarang,
+    //             'qty'       => $qty
+    //         ]);
+
+    //         return $this->response->setJSON(['success' => true]);
+    //     } catch (\Exception $e) {
+    //         log_message('error', $e->getMessage());
+    //         return $this->response->setStatusCode(500)
+    //             ->setJSON(['error' => $e->getMessage()]);
+    //     }
+    // }
 
     public function tambahKeranjang()
     {
@@ -56,34 +87,26 @@ class DaftarMenu extends BaseController
 
         $idBarang  = $this->request->getPost('idBarang');
         $qty       = (int) $this->request->getPost('qty');
-        $idSession = session()->getId();
+        $idSession = session_id();
 
-        // Validasi input
         if (!$idBarang || $qty < 1) {
-            return $this->response->setStatusCode(400)
-                ->setJSON(['error' => 'Data tidak valid']);
+            return $this->response->setJSON([
+                'status'  => 'error',
+                'message' => 'Data tidak valid'
+            ]);
         }
 
-        // Pastikan barang ada
-        $barang = $this->modelBarang->find($idBarang);
-        if (!$barang) {
-            return $this->response->setStatusCode(404)
-                ->setJSON(['error' => 'Barang tidak ditemukan']);
-        }
-
-        // Cek apakah barang sudah ada di keranjang
-        $cek = $this->modelKeranjang
+        // cek apakah barang sudah ada di keranjang session ini
+        $existing = $this->modelKeranjang
             ->where('idBarang', $idBarang)
             ->where('idSession', $idSession)
             ->first();
 
-        if ($cek) {
-            // Update qty
-            $this->modelKeranjang->update($cek['idKeranjang'], [
-                'qty' => $cek['qty'] + $qty
+        if ($existing) {
+            $this->modelKeranjang->update($existing['idKeranjang'], [
+                'qty' => $existing['qty'] + $qty
             ]);
         } else {
-            // Insert baru
             $this->modelKeranjang->insert([
                 'idBarang'  => $idBarang,
                 'qty'       => $qty,
@@ -92,8 +115,16 @@ class DaftarMenu extends BaseController
         }
 
         return $this->response->setJSON([
-            'success' => true,
+            'status'  => 'success',
             'message' => 'Barang berhasil ditambahkan ke keranjang'
         ]);
+    }
+
+    public function hapusKeranjang($idKeranjang)
+    {
+        $this->modelKeranjang->delete($idKeranjang);
+
+        return redirect()->to(site_url('daftarmenu/keranjang'))
+            ->with('success', 'Item berhasil dihapus dari keranjang');
     }
 }

@@ -93,17 +93,36 @@
         e.preventDefault();
 
         $.ajax({
-            url: "<?= base_url('/daftarmenu/tambahKeranjang') ?>",
+            url: "<?= site_url('daftarmenu/tambahKeranjang') ?>",
             method: "POST",
             data: $(this).serialize(),
             success: function(res) {
                 alert("Barang berhasil ditambahkan ke keranjang!");
                 $("#detailModal").modal("hide");
             },
-            error: function() {
+            error: function(xhr) {
+                console.error(xhr.responseText);
                 alert("Gagal menambahkan ke keranjang.");
             }
         });
+
+        // $.ajax({
+        //     url: "< ?= site_url('daftarmenu/tambahKeranjang') ?>", // pakai site_url biar aman
+        //     method: "POST",
+        //     data: $(this).serialize(),
+        //     dataType: "json",
+        //     success: function(res) {
+        //         if (res.status === 'success') {
+        //             alert(res.message);
+        //             $("#detailModal").modal("hide");
+        //         } else {
+        //             alert(res.message);
+        //         }
+        //     },
+        //     error: function() {
+        //         alert("Gagal menambahkan ke keranjang.");
+        //     }
+        // });
     });
 </script>
 

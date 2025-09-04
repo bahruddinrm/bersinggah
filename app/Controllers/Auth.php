@@ -19,36 +19,40 @@ class Auth extends BaseController
         $session = session();
         $modelPengguna = new Pengguna();
 
-        $nama = $this->request->getPost('nama');
-        $wa = $this->request->getPost('wa');
-        $email = $this->request->getPost('email');
+        $email = trim($this->request->getPost('email'));
         $password = $this->request->getPost('password');
         $role = $this->request->getPost('role');
 
+        if (empty($email) || empty($password) || empty($role)) {
+            session()->setFlashdata('error', 'Lengkapi semua field');
+            return redirect()->back()->withInput();
+        }
+
         $pengguna = $modelPengguna->where('email', $email)->where('role', $role)->first();
 
-        if ($pengguna) {
-            if (password_verify($password, $pengguna['password'])) {
-                $session->set([
-                    'idPengguna' => $pengguna['idPengguna'],
-                    'nama' => $pengguna['nama'],
-                    'wa' => $pengguna['wa'],
-                    'email' => $pengguna['email'],
-                    'role' => $pengguna['role'],
-                ]);
-                if ($pengguna['role'] == 'Kasir') {
-                    return redirect()->to('/admin/dashboard');
-                } elseif ($pengguna['role'] == 'Dapur') {
-                    return redirect()->to('/dapur');
-                } else {
-                    return redirect()->to('/pelanggan');
-                }
+        if (!$pengguna) {
+            session()->setFlashdata('error', 'Email atau role peran tidak sesuai');
+            return redirect()->back()->withInput();
+        }
+
+        if (password_verify($password, $pengguna['password'])) {
+            $session->set([
+                'idPengguna' => $pengguna['idPengguna'],
+                'nama'       => $pengguna['nama'],
+                'wa'         => $pengguna['wa'],
+                'email'      => $pengguna['email'],
+                'role'       => $pengguna['role'],
+            ]);
+
+            if ($pengguna['role'] == 'Kasir') {
+                return redirect()->to('/admin/dashboard');
+            } elseif ($pengguna['role'] == 'Dapur') {
+                return redirect()->to('/dapur');
             } else {
-                session()->setFlashdata('error', 'Password salah');
-                return redirect()->back()->withInput();
+                return redirect()->to('/daftarmenu');
             }
         } else {
-            session()->setFlashdata('error', 'Email atau role peran tidak sesuai');
+            session()->setFlashdata('error', 'Password salah');
             return redirect()->back()->withInput();
         }
     }
@@ -91,5 +95,10 @@ class Auth extends BaseController
         ]);
 
         return redirect()->to('/login')->with('success', 'Registrasi berhasil, silakan login!');
+    }
+
+    public function login3()
+    {
+        return view('auth/login3');
     }
 }
