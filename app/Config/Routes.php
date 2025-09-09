@@ -19,16 +19,23 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->get('/admin/dashboard', 'admin::dashboard');
     $routes->get('/admin/barang', 'admin::barang');
     $routes->get('/admin/hapusBarang/(:num)', 'Admin::hapusBarang/$1');
+    $routes->get('/admin/prosesPesanan', 'Admin::prosesPesanan');
+    $routes->get('/admin/detailPesanan/(:num)', 'Admin::detailPesanan/$1');
 
     $routes->post('/admin/simpanBarang', 'admin::simpanBarang');
     $routes->post('/admin/updateBarang', 'admin::updateBarang');
 
     $routes->get('/daftarmenu/keranjang', 'daftarmenu::keranjang');
     $routes->post('/daftarmenu/tambahKeranjang', 'daftarmenu::tambahKeranjang');
-    
+
     $routes->get('/', 'daftarmenu::index');
     $routes->get('/daftarmenu', 'daftarmenu::index');
     $routes->get('/daftarmenu/kategori/(:any)', 'daftarmenu::kategori/$1');
+    $routes->get('/daftarmenu/keranjang', 'daftarmenu::keranjang');
+    $routes->get('/daftarmenu/hapusKeranjang/(:num)', 'daftarMenu::hapusKeranjang/$1');
+    $routes->get('/daftarmenu/checkout', 'DaftarMenu::checkout');
+    $routes->post('/daftarmenu/prosesCheckout', 'DaftarMenu::prosesCheckout');
+    $routes->get('/daftarmenu/pesanan', 'DaftarMenu::pesanan');
 });
 //Pelanggan
 

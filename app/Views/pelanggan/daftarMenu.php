@@ -1,5 +1,5 @@
 <?= $this->extend('layout/layoutPelanggan'); ?>
-<?= $this->section('daftarMenu'); ?>
+<?= $this->section('content'); ?>
 
 <style>
     .modal-backdrop {
@@ -14,12 +14,71 @@
         max-height: 80vh;
         overflow-y: auto;
     }
+
+    .menu-area {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-card img {
+        max-width: 100%;
+        height: 150px;
+        object-fit: contain;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    .product-card h5 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .product-card p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 12px;
+    }
+
+    .btn-add {
+        background: #ff4c4c;
+        color: #fff;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-add:hover {
+        background: #e63939;
+    }
 </style>
 
-<div class="products-catagories-area clearfix">
-    <div class="amado-pro-catagory clearfix">
+<div class="menu-area">
+    <!-- PERUBAHAN: ganti struktur daftar produk -->
+    <div class="product-grid">
         <?php foreach ($barang as $b) : ?>
-            <div class="single-products-catagory clearfix">
+            <div class="product-card">
                 <a href="javascript:void(0)"
                     data-toggle="modal"
                     data-target="#detailModal"
@@ -28,12 +87,20 @@
                     data-harga="<?= $b['harga']; ?>"
                     data-gambar="/gambar/<?= $b['gambar']; ?>"
                     data-deskripsi="<?= $b['deskripsi']; ?>">
-                    <img src="/gambar/<?= $b['gambar']; ?>" alt="">
-                    <div class="hover-content">
-                        <div class="line"></div>
-                        <p>Rp<?= number_format($b['harga'], 0, ',', '.'); ?></p>
-                        <h4><?= $b['namaBarang']; ?></h4>
-                    </div>
+                    <img src="/gambar/<?= $b['gambar']; ?>" alt="<?= $b['namaBarang']; ?>">
+                    <h5><?= $b['namaBarang']; ?></h5>
+                    <p>Rp<?= number_format($b['harga'], 0, ',', '.'); ?></p>
+                </a>
+                <a href="javascript:void(0)"
+                    class="btn-add"
+                    data-toggle="modal"
+                    data-target="#detailModal"
+                    data-id="<?= $b['idBarang']; ?>"
+                    data-nama="<?= $b['namaBarang']; ?>"
+                    data-harga="<?= $b['harga']; ?>"
+                    data-gambar="/gambar/<?= $b['gambar']; ?>"
+                    data-deskripsi="<?= $b['deskripsi']; ?>">
+                    + Keranjang
                 </a>
             </div>
         <?php endforeach ?>
@@ -44,6 +111,7 @@
     </div>
 </div>
 
+<!-- MODAL -->
 <div class="modal fade" id="detailModal" tabindex="-1" role="dialog" data-backdrop="false">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
         <div class="modal-content">
@@ -73,6 +141,8 @@
 </div>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- tambahkan SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
     $(document).on("click", "[data-target='#detailModal']", function() {
@@ -97,32 +167,26 @@
             method: "POST",
             data: $(this).serialize(),
             success: function(res) {
-                alert("Barang berhasil ditambahkan ke keranjang!");
+                // gunakan SweetAlert2
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: 'Barang berhasil ditambahkan ke keranjang.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+
                 $("#detailModal").modal("hide");
             },
             error: function(xhr) {
                 console.error(xhr.responseText);
-                alert("Gagal menambahkan ke keranjang.");
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal!',
+                    text: 'Barang gagal ditambahkan ke keranjang.'
+                });
             }
         });
-
-        // $.ajax({
-        //     url: "< ?= site_url('daftarmenu/tambahKeranjang') ?>", // pakai site_url biar aman
-        //     method: "POST",
-        //     data: $(this).serialize(),
-        //     dataType: "json",
-        //     success: function(res) {
-        //         if (res.status === 'success') {
-        //             alert(res.message);
-        //             $("#detailModal").modal("hide");
-        //         } else {
-        //             alert(res.message);
-        //         }
-        //     },
-        //     error: function() {
-        //         alert("Gagal menambahkan ke keranjang.");
-        //     }
-        // });
     });
 </script>
 

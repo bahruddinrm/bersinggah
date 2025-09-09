@@ -18,6 +18,34 @@
     <link rel="stylesheet" href="/template/pelanggan/css/core-style.css">
     <link rel="stylesheet" href="/template/pelanggan/style.css">
 
+    <style>
+        .main-content-wrapper {
+            display: flex;
+            width: 100%;
+        }
+
+        .header-area {
+            width: 20%;
+            /* sidebar */
+            min-height: 100vh;
+        }
+
+        .content-area-wrapper {
+            flex: 1;
+            /* otomatis ambil sisa ruang */
+            padding: 20px;
+            background: #f9f9f9;
+            min-height: 100vh;
+        }
+
+        /* .product-area-wrapper {
+            flex: 1;
+            padding: 20px;
+            background: #f9f9f9;
+            min-height: 100vh;
+        } */
+    </style>
+
 </head>
 
 <body>
@@ -90,6 +118,12 @@
                     </a>
                 <?php else : ?>
                     <!-- Jika belum login, tampilkan tombol login -->
+                    <a href="/daftarmenu/keranjang" class="cart-nav">
+                        <img src="/template/pelanggan/img/core-img/user.png" alt=""> Cart
+                    </a>
+                    <a href="/daftarmenu/pesanan" class="cart-nav">
+                        <img src="/template/pelanggan/img/core-img/user.png" alt=""> Pesanan
+                    </a>
                     <a href="/logout" class="cart-nav">
                         <img src="/template/pelanggan/img/core-img/user.png" alt=""> Logout
                     </a>
@@ -107,26 +141,32 @@
             </div>
         </header>
         <!-- Header Area End -->
-
         <!-- Product Catagories Area Start -->
-        <?= $this->renderSection('daftarMenu'); ?>
+        <!-- Keranjang -->
+        <div class="content-area-wrapper">
+            <?= $this->renderSection('content'); ?>
+        </div>
+        <!-- Daftar Menu -->
+        <!-- <div class="product-area-wrapper">
+            < ?= $this->renderSection('daftarMenu'); ?>
+        </div> -->
         <!-- Product Catagories Area End -->
     </div>
     <!-- ##### Main Content Wrapper End ##### -->
 
     <!-- ##### Newsletter Area Start ##### -->
-    <section class="newsletter-area section-padding-100-0">
+    <!-- <section class="newsletter-area section-padding-100-0">
         <div class="container">
-            <div class="row align-items-center">
-                <!-- Newsletter Text -->
-                <div class="col-12 col-lg-6 col-xl-7">
+            <div class="row align-items-center"> -->
+    <!-- Newsletter Text -->
+    <!-- <div class="col-12 col-lg-6 col-xl-7">
                     <div class="newsletter-text mb-100">
                         <h2>Subscribe for a <span>25% Discount</span></h2>
                         <p>Nulla ac convallis lorem, eget euismod nisl. Donec in libero sit amet mi vulputate consectetur. Donec auctor interdum purus, ac finibus massa bibendum nec.</p>
                     </div>
-                </div>
-                <!-- Newsletter Form -->
-                <div class="col-12 col-lg-6 col-xl-5">
+                </div> -->
+    <!-- Newsletter Form -->
+    <!-- <div class="col-12 col-lg-6 col-xl-5">
                     <div class="newsletter-form mb-100">
                         <form action="#" method="post">
                             <input type="email" name="email" class="nl-email" placeholder="Your E-mail">
@@ -136,7 +176,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
     <!-- ##### Newsletter Area End ##### -->
 
     <!-- ##### Footer Area Start ##### -->
@@ -203,7 +243,7 @@
     <script src="/template/pelanggan/js/plugins.js"></script>
     <!-- Active js -->
     <script src="/template/pelanggan/js/active.js"></script>
-    
+
 </body>
 
 </html>

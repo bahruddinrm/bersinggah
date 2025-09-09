@@ -12,13 +12,13 @@ class Keranjang extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['idSession', 'idBarang', 'qty'];
+    protected $allowedFields    = ['idPengguna','idSession', 'idBarang', 'qty'];
 
-    public function getKeranjang($idSession)
+    public function getKeranjang($idPengguna)
     {
         return $this->select('keranjang.*, barang.namaBarang, barang.harga, barang.gambar')
             ->join('barang', 'barang.idBarang = keranjang.idBarang')
-            ->where('keranjang.idSession', $idSession)
+            ->where('keranjang.idPengguna', $idPengguna)
             ->findAll();
     }
 

@@ -5,16 +5,22 @@ namespace App\Controllers;
 use App\Controllers\BaseController;
 use App\Models\Keranjang;
 use App\Models\Barang;
+use App\Models\DetailPesanan;
+use App\Models\Pesanan;
 
 class DaftarMenu extends BaseController
 {
     protected $modelKeranjang;
     protected $modelBarang;
+    protected $modelPesanan;
+    protected $modelDetailPesanan;
 
     public function __construct()
     {
         $this->modelKeranjang = new Keranjang();
         $this->modelBarang = new Barang();
+        $this->modelPesanan = new Pesanan();
+        $this->modelDetailPesanan = new DetailPesanan();
     }
 
     public function index()
@@ -39,44 +45,19 @@ class DaftarMenu extends BaseController
 
     public function keranjang()
     {
-        $idSession = session()->getId();
-
-        $keranjang = $this->modelKeranjang->getKeranjang($idSession);
+        $idPengguna = session()->get('idPengguna');
+        $namaPelanggan = session()->get('namaPelanggan');
+        $keranjang = $this->modelKeranjang->getKeranjang($idPengguna);
 
         $data = [
-            'keranjang' => $keranjang
+            'kategori' => 'All',
+            'keranjang' => $keranjang,
+            'namaPelanggan' => $namaPelanggan,
+            'idPengguna' => $idPengguna,
         ];
 
         return view('pelanggan/keranjang', $data);
     }
-
-    // public function tambahKeranjang()
-    // {
-    //     try {
-    //         $idBarang  = $this->request->getPost('idBarang');
-    //         $qty       = (int) $this->request->getPost('qty');
-    //         $idSession = session()->getId();
-
-    //         log_message('debug', 'Data masuk: idBarang=' . $idBarang . ', qty=' . $qty . ', idSession=' . $idSession);
-
-    //         if (!$idBarang || $qty < 1) {
-    //             return $this->response->setStatusCode(400)
-    //                 ->setJSON(['error' => 'Data tidak valid']);
-    //         }
-
-    //         $this->modelKeranjang->insert([
-    //             'idSession' => $idSession,
-    //             'idBarang'  => $idBarang,
-    //             'qty'       => $qty
-    //         ]);
-
-    //         return $this->response->setJSON(['success' => true]);
-    //     } catch (\Exception $e) {
-    //         log_message('error', $e->getMessage());
-    //         return $this->response->setStatusCode(500)
-    //             ->setJSON(['error' => $e->getMessage()]);
-    //     }
-    // }
 
     public function tambahKeranjang()
     {
@@ -87,7 +68,7 @@ class DaftarMenu extends BaseController
 
         $idBarang  = $this->request->getPost('idBarang');
         $qty       = (int) $this->request->getPost('qty');
-        $idSession = session_id();
+        $idPengguna = session()->get('idPengguna');
 
         if (!$idBarang || $qty < 1) {
             return $this->response->setJSON([
@@ -99,7 +80,7 @@ class DaftarMenu extends BaseController
         // cek apakah barang sudah ada di keranjang session ini
         $existing = $this->modelKeranjang
             ->where('idBarang', $idBarang)
-            ->where('idSession', $idSession)
+            ->where('idPengguna', $idPengguna)
             ->first();
 
         if ($existing) {
@@ -110,7 +91,7 @@ class DaftarMenu extends BaseController
             $this->modelKeranjang->insert([
                 'idBarang'  => $idBarang,
                 'qty'       => $qty,
-                'idSession' => $idSession
+                'idPengguna' => $idPengguna
             ]);
         }
 
@@ -124,7 +105,93 @@ class DaftarMenu extends BaseController
     {
         $this->modelKeranjang->delete($idKeranjang);
 
+        session()->setFlashdata('success', 'Barang berhasil dihapus');
         return redirect()->to(site_url('daftarmenu/keranjang'))
             ->with('success', 'Item berhasil dihapus dari keranjang');
+    }
+
+    public function checkout()
+    {
+        // Modal checkout sudah handle tampilan, prosesnya di bawah
+        return redirect()->to(site_url('daftarmenu/keranjang'));
+    }
+
+    public function prosesCheckout()
+    {
+        $idPengguna = session()->get('idPengguna');
+        $keranjang  = $this->modelKeranjang->getKeranjang($idPengguna);
+
+        if (!$keranjang) {
+            return redirect()->to(site_url('daftarmenu/keranjang'))
+                ->with('error', 'Keranjang masih kosong!');
+        }
+
+        // hitung total
+        $total = 0;
+        foreach ($keranjang as $item) {
+            $total += $item['harga'] * $item['qty'];
+        }
+
+        // buat pesanan baru
+        $pesananData = [
+            'idPengguna' => $idPengguna,
+            'tanggal'    => date('Y-m-d H:i:s'),
+            'status'     => 'pending',
+            'total'      => $total,
+        ];
+
+        $this->modelPesanan->insert($pesananData);
+        $idPesanan = $this->modelPesanan->getInsertID();
+
+        // masukkan detail pesanan
+        foreach ($keranjang as $item) {
+            $subtotal = $item['harga'] * $item['qty'];
+            $this->modelDetailPesanan->insert([
+                'idPesanan' => $idPesanan,
+                'idBarang'  => $item['idBarang'],
+                'jumlah'    => $item['qty'],
+                'harga'     => $item['harga'],
+                'subTotal'  => $subtotal,
+            ]);
+        }
+
+        // kosongkan keranjang
+        $this->modelKeranjang->where('idPengguna', $idPengguna)->delete();
+
+        return redirect()->to(site_url('daftarmenu/keranjang'))
+            ->with('success', 'Checkout berhasil! Pesanan Anda sedang diproses.');
+    }
+
+    public function pesanan()
+    {
+        $idPengguna = session()->get('idPengguna');
+
+        if (!$idPengguna) {
+            return redirect()->to('/login')->with('error', 'Silakan login dulu');
+        }
+
+        // Ambil semua pesanan user
+        $pesananModel = new \App\Models\Pesanan();
+        $detailModel  = new \App\Models\DetailPesanan();
+
+        $pesanan = $pesananModel->where('idPengguna', $idPengguna)
+            ->orderBy('tanggal', 'DESC')
+            ->findAll();
+
+        // Tambahkan detail untuk setiap pesanan
+        foreach ($pesanan as &$p) {
+            $p['detail'] = $detailModel->select('detailpesanan.*, barang.namaBarang')
+                ->join('barang', 'barang.idBarang = detailpesanan.idBarang')
+                ->where('idPesanan', $p['idPesanan'])
+                ->findAll();
+        }
+
+        $data = [
+            'kategori' => 'All',
+            'pesanan' => $pesanan,
+            'namaPelanggan' => session()->get('namaPelanggan')
+        ];
+
+        return view('pelanggan/pesanan', $data);
     }
 }

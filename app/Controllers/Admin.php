@@ -4,14 +4,20 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use App\Models\Barang;
+use App\Models\DetailPesanan;
+use App\Models\Pesanan;
 
 class Admin extends BaseController
 {
     protected $modelBarang;
+    protected $modelPesanan;
+    protected $modelDetailPesanan;
 
     public function __construct()
     {
         $this->modelBarang = new Barang();
+        $this->modelPesanan = new Pesanan();
+        $this->modelDetailPesanan = new DetailPesanan();
     }
 
     public function index()
@@ -59,7 +65,7 @@ class Admin extends BaseController
             'gambar' => $namaGambar,
         ]);
 
-        session()->setFlashdata('success','Barang berhasil ditambah');
+        session()->setFlashdata('success', 'Barang berhasil ditambah');
         return redirect()->to('admin/barang')->with('success', 'Barang berhasil ditambahkan');
     }
 
@@ -109,7 +115,7 @@ class Admin extends BaseController
             'gambar'    => $namaGambar,
         ]);
 
-        session()->setFlashdata('success','Barang berhasil diubah');
+        session()->setFlashdata('success', 'Barang berhasil diubah');
         return redirect()->back()->with('success', 'Barang berhasil diperbarui.');
     }
 
@@ -123,10 +129,50 @@ class Admin extends BaseController
 
             $this->modelBarang->delete($idBarang);
 
-            session()->setFlashdata('success','Barang berhasil dihapus');
+            session()->setFlashdata('success', 'Barang berhasil dihapus');
             return redirect()->back()->with('success', 'Barang berhasil dihapus.');
         } else {
             return redirect()->back()->with('error', 'Barang tidak ditemukan');
         }
+    }
+
+    public function prosesPesanan()
+    {
+        $pesanan = $this->modelPesanan
+            ->select('pesanan.*, pengguna.nama as namaPelanggan')
+            ->join('pengguna', 'pengguna.idPengguna = pesanan.idPengguna')
+            ->orderBy('tanggal', 'DESC')
+            ->findAll();
+
+        return view('admin/prosesPesanan', ['pesanan' => $pesanan]);
+    }
+
+    public function detailPesanan($idPesanan)
+    {
+        $pesanan = $this->modelPesanan
+            ->select('pesanan.*, pengguna.nama as namaPelanggan')
+            ->join('pengguna', 'pengguna.idPengguna = pesanan.idPengguna')
+            ->where('pesanan.idPesanan', $idPesanan)
+            ->first();
+
+        $detail = $this->modelDetailPesanan
+            ->select('detailpesanan.*, barang.namaBarang')
+            ->join('barang', 'barang.idBarang = detailpesanan.idBarang')
+            ->where('idPesanan', $idPesanan)
+            ->findAll();
+
+        return view('admin/detailPesanan', [
+            'pesanan' => $pesanan,
+            'detail'  => $detail
+        ]);
+    }
+
+    public function updateStatus($idPesanan)
+    {
+        $status = $this->request->getPost('status');
+
+        $this->modelPesanan->update($idPesanan, ['status' => $status]);
+
+        return redirect()->to('/admin/pesanan')->with('success', 'Status pesanan berhasil diperbarui');
     }
 }
