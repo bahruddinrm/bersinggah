@@ -52,19 +52,15 @@
         </tbody>
     </table>
 
-    <form action="<?= site_url('admin/pesanan/updateStatus/' . $pesanan['idPesanan']); ?>" method="post" class="mt-3">
-        <div class="row">
-            <div class="col-md-4">
-                <select name="status" class="form-select">
-                    <option value="Pending" <?= $pesanan['status'] == 'Pending' ? 'selected' : ''; ?>>Pending</option>
-                    <option value="Diproses" <?= $pesanan['status'] == 'Diproses' ? 'selected' : ''; ?>>Diproses</option>
-                    <option value="Selesai" <?= $pesanan['status'] == 'Selesai' ? 'selected' : ''; ?>>Selesai</option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-success">Update Status</button>
-            </div>
-        </div>
+    <form action="<?= site_url('admin/updateStatus/' . $pesanan['idPesanan']); ?>" method="post" class="mt-3 d-inline">
+        <input type="hidden" name="status" value="Proses">
+        <button type="submit" class="btn btn-success">Proses</button>
     </form>
+
+    <form action="<?= site_url('admin/updateStatus/' . $pesanan['idPesanan']); ?>" method="post" class="mt-3 d-inline">
+        <input type="hidden" name="status" value="Batal">
+        <button type="submit" class="btn btn-danger">Batal</button>
+    </form>
+
 </div>
 <?= $this->endsection(); ?>

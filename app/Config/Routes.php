@@ -24,6 +24,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
 
     $routes->post('/admin/simpanBarang', 'admin::simpanBarang');
     $routes->post('/admin/updateBarang', 'admin::updateBarang');
+    $routes->post('/admin/updateStatus/(:num)', 'admin::updateStatus/$1');
 
     $routes->get('/daftarmenu/keranjang', 'daftarmenu::keranjang');
     $routes->post('/daftarmenu/tambahKeranjang', 'daftarmenu::tambahKeranjang');
@@ -36,6 +37,8 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->get('/daftarmenu/checkout', 'DaftarMenu::checkout');
     $routes->post('/daftarmenu/prosesCheckout', 'DaftarMenu::prosesCheckout');
     $routes->get('/daftarmenu/pesanan', 'DaftarMenu::pesanan');
+
+    $routes->get('/dapur', 'dapur::index');
 });
 //Pelanggan
 

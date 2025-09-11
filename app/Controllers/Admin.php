@@ -169,10 +169,11 @@ class Admin extends BaseController
 
     public function updateStatus($idPesanan)
     {
-        $status = $this->request->getPost('status');
+    $status = $this->request->getPost('status');
 
-        $this->modelPesanan->update($idPesanan, ['status' => $status]);
+    $this->modelPesanan->update($idPesanan, ['status' => $status]);
 
-        return redirect()->to('/admin/pesanan')->with('success', 'Status pesanan berhasil diperbarui');
+    return redirect()->to('/admin/prosesPesanan')
+        ->with('success', 'Status pesanan berhasil diperbarui');
     }
 }
